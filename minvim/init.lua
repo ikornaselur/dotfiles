@@ -34,6 +34,7 @@ end)
 -- Initialize Lazy with plugin modules housed under lua/plugins/
 require("lazy").setup({ import = "plugins" }, {
   defaults = { lazy = false, version = false },
+  concurrency = require("config.settings").lite and 2 or nil,
   install = { colorscheme = { "gruvbox-material" } },
   checker = { enabled = false },
   change_detection = { notify = false },
