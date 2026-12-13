@@ -57,6 +57,7 @@ M.mason = {
     "ts_ls",
     "eslint",
     "lua_ls",
+    "clangd",
   },
   tools = {
     "prettierd",
@@ -66,6 +67,12 @@ M.mason = {
     "codelldb",
   },
 }
+
+-- Lite mode installs nothing through Mason: set MINVIM_LITE=1 or create ~/.config/minvim-lite.
+M.lite = vim.env.MINVIM_LITE == "1" or vim.uv.fs_stat(vim.fn.expand("~/.config/minvim-lite")) ~= nil
+if M.lite then
+  M.mason = { lsp = {}, tools = {} }
+end
 
 -- Language-specific preferences feed into the wider configuration.
 M.languages = {
@@ -102,6 +109,17 @@ M.languages = {
     extras = {
       inlay_hints = true,
     },
+    null_ls = {},
+  },
+
+  c = {
+    lsp = {
+      servers = {
+        { name = "clangd" },
+      },
+    },
+    formatters = {},
+    extras = {},
     null_ls = {},
   },
 

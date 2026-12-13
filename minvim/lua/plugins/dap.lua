@@ -27,8 +27,8 @@ return {
     cond = rust_dap_enabled,
     dependencies = { "williamboman/mason.nvim", "mfussenegger/nvim-dap" },
     opts = {
-      ensure_installed = { "codelldb" },
-      automatic_installation = true,
+      ensure_installed = settings.lite and {} or { "codelldb" },
+      automatic_installation = not settings.lite,
     },
   },
   {
